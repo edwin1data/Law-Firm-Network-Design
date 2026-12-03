@@ -12,7 +12,7 @@ To verify the functionality of the Law Firm Network Design implemented using Cis
 | Inter-VLAN routing | Connectivity between departmental VLAN gateways | Passed |
 | DHCP | Dynamic IP address assignment | Configured |
 | Guest Wi-Fi | Guest network gateway connectivity | Passed |
-| Guest isolation | Access restriction to internal networks | Verify final result |
+| Guest isolation | Access restriction to internal networks | Passed |
 | IP phone registration | Registration with telephony service | Passed |
 | VoIP communication | Phone-to-phone calling | Passed |
 | Printer connectivity | Access to shared printer | Passed |
