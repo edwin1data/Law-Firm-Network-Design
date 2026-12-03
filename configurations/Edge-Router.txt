@@ -1,0 +1,141 @@
+EDGE-ROUTER#enable
+EDGE-ROUTER#show running-config
+Building configuration...
+
+Current configuration : 1585 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname EDGE-ROUTER
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2811/K9 sn FTX1017IP84-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ description WAN_to_ISP
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description L3-SW to Edge_Router
+ ip address 10.0.0.1 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip nat inside source list 1 interface FastEthernet0/0 overload
+ip classless
+ip route 192.168.0.0 255.255.0.0 10.0.0.2 
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.0.0 0.0.255.255
+!
+!
+!
+!
+!
+telephony-service
+ max-ephones 5
+ max-dn 5
+ ip source-address 10.0.0.1 port 2000
+ auto assign 1 to 5
+!
+ephone-dn 1
+ number 1001
+!
+ephone-dn 2
+ number 1002
+!
+ephone-dn 3
+ number 1003
+!
+ephone-dn 4
+ number 1004
+!
+ephone-dn 5
+ number 1005
+!
+ephone 1
+ device-security-mode none
+ mac-address 0001.C7AC.4C8E
+ type 7960
+ button 1:1
+!
+ephone 2
+ device-security-mode none
+ mac-address 0002.1758.67E0
+ type 7960
+ button 1:2
+!
+ephone 3
+ device-security-mode none
+ mac-address 0007.EC29.87CD
+ type 7960
+ button 1:3
+!
+ephone 4
+ device-security-mode none
+ mac-address 0001.43BC.6C4A
+ type 7960
+ button 1:4
+!
+ephone 5
+ device-security-mode none
+ mac-address 00E0.F76C.A79A
+ type 7960
+ button 1:5
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
