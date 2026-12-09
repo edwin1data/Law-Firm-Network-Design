@@ -10,7 +10,7 @@ The implementation uses a multilayer switch for inter-VLAN routing, an access sw
 
 ## Network Topology
 
-![Law Firm Network Topology](screenshots/lawfirm-topology.png)
+![Law Firm Network Topology](screenshots/lawfirm_topology.png)
 
 ## Technologies and Concepts
 
